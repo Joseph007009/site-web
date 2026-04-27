@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base Styles ─────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-dark-700;
+  }
+
+  body {
+    @apply bg-dark-950 text-dark-200 font-sans antialiased;
+    background-image: 
+      radial-gradient(ellipse at top left, rgba(20, 184, 166, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(20, 184, 166, 0.04) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-semibold;
+  }
+
+  code {
+    @apply font-mono;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cyber-700;
+  }
+
+  ::selection {
+    @apply bg-cyber-800 text-cyber-200;
+  }
+}
+
+/* ─── Component Classes ───────────────────────────────────────────────────── */
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply px-4 py-2 bg-cyber-600 hover:bg-cyber-500 text-white font-medium rounded-lg
+           transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyber-500 
+           focus:ring-offset-2 focus:ring-offset-dark-900 disabled:opacity-50 
+           disabled:cursor-not-allowed active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-dark-800 hover:bg-dark-700 text-dark-200 font-medium rounded-lg
+           border border-dark-600 hover:border-dark-500 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-dark-500 focus:ring-offset-2 
+           focus:ring-offset-dark-900 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95;
+  }
+
+  .btn-danger {
+    @apply px-4 py-2 bg-red-700 hover:bg-red-600 text-white font-medium rounded-lg
+           transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 
+           focus:ring-offset-2 focus:ring-offset-dark-900 disabled:opacity-50 
+           disabled:cursor-not-allowed active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 text-dark-300 hover:text-cyber-400 hover:bg-dark-800 font-medium 
+           rounded-lg transition-all duration-200 focus:outline-none;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-dark-900 border border-dark-700 rounded-xl p-6 
+           hover:border-dark-600 transition-colors duration-200;
+  }
+
+  .card-cyber {
+    @apply bg-dark-900 border border-dark-700 rounded-xl p-6 
+           hover:border-cyber-700 hover:shadow-cyber transition-all duration-300;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full px-4 py-2.5 bg-dark-800 border border-dark-600 rounded-lg text-dark-100
+           placeholder-dark-500 focus:outline-none focus:ring-2 focus:ring-cyber-600 
+           focus:border-cyber-600 transition-colors duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-dark-300 mb-1.5;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-cyber {
+    @apply badge bg-cyber-900/50 text-cyber-400 border border-cyber-800;
+  }
+
+  .badge-red {
+    @apply badge bg-red-900/50 text-red-400 border border-red-800;
+  }
+
+  .badge-yellow {
+    @apply badge bg-yellow-900/50 text-yellow-400 border border-yellow-800;
+  }
+
+  .badge-green {
+    @apply badge bg-green-900/50 text-green-400 border border-green-800;
+  }
+
+  .badge-blue {
+    @apply badge bg-blue-900/50 text-blue-400 border border-blue-800;
+  }
+
+  /* Glow text */
+  .text-glow {
+    text-shadow: 0 0 10px rgba(20, 184, 166, 0.5);
+  }
+
+  /* Grid pattern background */
+  .bg-grid {
+    background-image: 
+      linear-gradient(rgba(20, 184, 166, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 184, 166, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  /* Terminal style block */
+  .terminal {
+    @apply bg-dark-950 border border-dark-700 rounded-lg p-4 font-mono text-sm
+           text-green-400 overflow-auto;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+  }
+
+  /* Article prose */
+  .prose-cyber {
+    @apply text-dark-300 leading-relaxed;
+  }
+
+  .prose-cyber h1, .prose-cyber h2, .prose-cyber h3 {
+    @apply text-cyber-400 font-semibold mt-8 mb-4;
+  }
+
+  .prose-cyber h1 { @apply text-3xl; }
+  .prose-cyber h2 { @apply text-2xl; }
+  .prose-cyber h3 { @apply text-xl; }
+
+  .prose-cyber p { @apply mb-4; }
+
+  .prose-cyber code:not(pre code) {
+    @apply bg-dark-800 text-cyber-300 px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+
+  .prose-cyber pre {
+    @apply bg-dark-900 border border-dark-700 rounded-lg p-4 overflow-x-auto mb-4;
+  }
+
+  .prose-cyber a {
+    @apply text-cyber-400 hover:text-cyber-300 underline underline-offset-2;
+  }
+
+  .prose-cyber ul { @apply list-disc list-inside mb-4 space-y-1; }
+  .prose-cyber ol { @apply list-decimal list-inside mb-4 space-y-1; }
+  .prose-cyber li { @apply text-dark-300; }
+
+  .prose-cyber blockquote {
+    @apply border-l-4 border-cyber-600 pl-4 py-1 my-4 text-dark-400 italic;
+  }
+
+  .prose-cyber strong { @apply text-dark-100 font-semibold; }
+  .prose-cyber em { @apply text-dark-300 italic; }
+
+  .prose-cyber hr { @apply border-dark-700 my-6; }
+
+  .prose-cyber table { @apply w-full border-collapse mb-4; }
+  .prose-cyber th {
+    @apply bg-dark-800 text-dark-200 px-4 py-2 text-left border border-dark-700;
+  }
+  .prose-cyber td {
+    @apply px-4 py-2 border border-dark-700 text-dark-300;
+  }
+}
+
+/* ─── Utilities ───────────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.dark.600') theme('colors.dark.900');
+  }
+}
